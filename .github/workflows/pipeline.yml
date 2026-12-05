@@ -14,7 +14,7 @@ jobs:
         uses: action/checkout@v4
 
       - name: HTML CHECKKK
-        uses: npx --yes htmlhint index.html 
+        run: npx --yes htmlhint index.html 
       
       - name: Build an image
         if: ${{ always() }}
