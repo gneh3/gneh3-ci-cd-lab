@@ -3,7 +3,7 @@ name: Pipeline
 on:
   push:
     branches: [main]
-    pull_request: 
+  pull_request: 
       branches: [main]
 
 jobs:
@@ -18,12 +18,12 @@ jobs:
       
       - name: Build an image
         if: ${{ always() }}
-        run: docker build -t mysite:ci
+        run: docker build -t mysite:ci .
 
       - name: Smoke test container
         if: ${{ always() }}
         run: |
-          docker run -d --name mysite -p 8080:80 mysite:ci .
+          docker run -d --name mysite -p 8080:80 mysite:ci
           sleep 3
           curl -s http://localhost:8080 > page.html
           grep -qi "${{ github.repository_owner }}" page.html && grep -q "</html>" page.html
