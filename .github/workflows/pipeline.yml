@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      package: write
+      packages: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
